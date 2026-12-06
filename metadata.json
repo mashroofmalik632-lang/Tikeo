@@ -1,0 +1,8 @@
+{
+  "name": "TIKEO",
+  "description": "TIKEO — Short-form vertical video community with real-time feeds, creator profiles, private accounts, messaging, and gallery video uploads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

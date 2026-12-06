@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile document stored at /users/{userId}. Contains zero PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[a-z0-9_.]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "bio": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "photoURL": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "coverPhotoURL": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "gender": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "birthday": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "websiteUrl": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "socialLinks": { "type": "object" },
+        "isPrivate": { "type": "boolean" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "membershipTier": { "type": "string", "enum": ["free", "premium"] },
+        "coinBalance": { "type": "number" },
+        "earningsBalance": { "type": "number" },
+        "lastReceiptId": { "type": "string", "maxLength": 128 },
+        "lastGiftReceiptId": { "type": "string", "maxLength": 128 },
+        "lastPayoutId": { "type": "string", "maxLength": 128 },
+        "language": { "type": "string", "enum": ["en", "es", "fr", "hi", "ja"] },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "dailyScreenTimeLimitMin": { "type": "number" },
+        "isDeactivated": { "type": "boolean" },
+        "isSuspended": { "type": "boolean" },
+        "restrictedMode": { "type": "boolean" },
+        "commentFilterKeywords": { "type": "array" },
+        "allowDuet": { "type": "boolean" },
+        "allowStitch": { "type": "boolean" },
+        "allowDownloads": { "type": "boolean" },
+        "commentControl": { "type": "string", "enum": ["everyone", "followers", "none"] },
+        "mentionControl": { "type": "string", "enum": ["everyone", "followers", "none"] },
+        "preferredContentTags": { "type": "array" },
+        "autoplay": { "type": "boolean" },
+        "loopVideos": { "type": "boolean" },
+        "dataSaver": { "type": "boolean" },
+        "highContrast": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "captionsEnabled": { "type": "boolean" },
+        "pushNotificationsEnabled": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "familySafePinHash": { "type": "string", "maxLength": 128 },
+        "liveAllowGifts": { "type": "boolean" },
+        "notifyLikes": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyFollows": { "type": "boolean" },
+        "notifyMessages": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "bio",
+        "photoURL",
+        "isPrivate",
+        "followersCount",
+        "followingCount",
+        "likesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only private PII document at /users/{userId}/private/{docId}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "phoneNumber": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "linkedProviders": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "LoginHistoryEntry": {
+      "title": "LoginHistoryEntry",
+      "description": "Owner-only sign-in audit entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "provider": { "type": "string" },
+        "deviceLabel": { "type": "string" },
+        "userAgent": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "provider", "deviceLabel", "userAgent", "createdAt"]
+    },
+    "SavedSound": {
+      "title": "SavedSound",
+      "description": "User favorite audio track reference.",
+      "type": "object",
+      "properties": {
+        "soundId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["soundId", "title", "artist", "category", "createdAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Follower, following, blocked, or muted edge document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "photoURL": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "photoURL", "createdAt"]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "Short-form 9:16 vertical video document with pro edits, overlays, tagging, and duet/stitch metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUsername": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "authorDisplayName": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "authorPhotoURL": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "authorIsPrivate": { "type": "boolean" },
+        "authorIsVerified": { "type": "boolean" },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "posterUrl": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "caption": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "soundName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "soundId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "hashtags": { "type": "array" },
+        "taggedUserIds": { "type": "array" },
+        "taggedUsernames": { "type": "array" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "bookmarksCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "repostsCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "durationSec": { "type": "number" },
+        "filterPreset": { "type": "string", "enum": ["none", "noir", "warm", "cool", "vivid", "vintage"] },
+        "playbackSpeed": { "type": "number" },
+        "trimStartSec": { "type": "number" },
+        "trimEndSec": { "type": "number" },
+        "editorEffects": { "type": "object" },
+        "overlays": { "type": "array" },
+        "timedCaptions": { "type": "array" },
+        "duetFromVideoId": { "type": "string" },
+        "duetFromUsername": { "type": "string" },
+        "duetVideoUrl": { "type": "string" },
+        "stitchFromVideoId": { "type": "string" },
+        "stitchFromUsername": { "type": "string" },
+        "isAgeRestricted": { "type": "boolean" },
+        "moderationStatus": { "type": "string", "enum": ["active", "flagged", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorUsername",
+        "authorDisplayName",
+        "authorPhotoURL",
+        "authorIsPrivate",
+        "videoUrl",
+        "posterUrl",
+        "caption",
+        "soundName",
+        "hashtags",
+        "likesCount",
+        "commentsCount",
+        "bookmarksCount",
+        "sharesCount",
+        "durationSec",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoInteraction": {
+      "title": "VideoInteraction",
+      "description": "Like, bookmark, or repost marker on a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment or reply on a video.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "videoId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorPhotoURL": { "type": "string" },
+        "authorIsVerified": { "type": "boolean" },
+        "text": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "replyToUsername": { "type": "string" },
+        "mentions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "videoId",
+        "authorId",
+        "authorUsername",
+        "authorDisplayName",
+        "authorPhotoURL",
+        "text",
+        "createdAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Activity notification.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "actorDisplayName": { "type": "string" },
+        "actorPhotoURL": { "type": "string" },
+        "type": { "type": "string" },
+        "videoId": { "type": "string" },
+        "videoPosterUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorUsername", "actorDisplayName", "actorPhotoURL", "type", "videoId", "videoPosterUrl", "text", "read", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1:1 DM thread.",
+      "type": "object",
+      "required": ["id", "participants", "p1Id", "p1Name", "p1Username", "p1Photo", "p2Id", "p2Name", "p2Username", "p2Photo", "lastMessage", "lastSenderId", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Single DM or voice note.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "audioDurationSec": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "createdAt"]
+    },
+    "GroupChat": {
+      "title": "GroupChat",
+      "description": "Multi-user group messaging room.",
+      "type": "object",
+      "required": ["id", "name", "creatorId", "memberIds", "lastMessage", "lastSenderId", "updatedAt", "createdAt"]
+    },
+    "StoryItem": {
+      "title": "StoryItem",
+      "description": "24h vertical story.",
+      "type": "object",
+      "required": ["id", "authorId", "authorUsername", "authorDisplayName", "authorPhotoURL", "mediaUrl", "mediaType", "isActive", "viewsCount", "expiresAtMs", "createdAt"]
+    },
+    "LiveStreamSession": {
+      "title": "LiveStreamSession",
+      "description": "LIVE stream session.",
+      "type": "object",
+      "required": ["id", "hostId", "hostUsername", "hostDisplayName", "hostPhotoURL", "title", "category", "status", "viewerCount", "giftsCoinsTotal", "startedAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Server-signed purchase or virtual gift ledger.",
+      "type": "object",
+      "required": ["id", "uid", "type", "sku", "label", "amountUsd", "coinsDelta", "provider", "orderId", "receiptId", "receiptSignature", "status", "createdAt"]
+    },
+    "VerificationApplication": {
+      "title": "VerificationApplication",
+      "description": "Creator blue badge verification request.",
+      "type": "object",
+      "required": ["id", "uid", "username", "displayName", "category", "reason", "status", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User report for video, account, or LIVE stream.",
+      "type": "object",
+      "required": ["id", "reporterId", "reporterUsername", "targetType", "targetId", "targetLabel", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Public creator profiles." },
+    "/users/{userId}/private/{docId}": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Owner-only PII." },
+    "/users/{userId}/loginHistory/{entryId}": { "schema": { "$ref": "#/entities/LoginHistoryEntry" }, "description": "Owner-only login history." },
+    "/users/{userId}/savedSounds/{soundId}": { "schema": { "$ref": "#/entities/SavedSound" }, "description": "Saved audio library favorites." },
+    "/users/{userId}/followers/{followerId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Followers." },
+    "/users/{userId}/following/{targetId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Following." },
+    "/users/{userId}/followRequests/{requesterId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Follow requests." },
+    "/users/{userId}/blocked/{targetId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Blocked accounts." },
+    "/users/{userId}/muted/{targetId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Muted accounts." },
+    "/users/{userId}/bookmarks/{videoId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Bookmarks." },
+    "/users/{userId}/likedVideos/{videoId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Likes." },
+    "/users/{userId}/reposts/{videoId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Reposts." },
+    "/users/{userId}/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoPost" }, "description": "Creator videos." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoPost" }, "description": "Public videos." },
+    "/videos/{videoId}/likes/{userId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Video likes." },
+    "/videos/{videoId}/bookmarks/{userId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Video bookmarks." },
+    "/videos/{videoId}/reposts/{userId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Video reposts." },
+    "/videos/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/VideoComment" }, "description": "Video comments." },
+    "/showcase/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/VideoComment" }, "description": "Showcase comments." },
+    "/stories/{storyId}": { "schema": { "$ref": "#/entities/StoryItem" }, "description": "24h vertical stories." },
+    "/stories/{storyId}/views/{viewerId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Story view markers." },
+    "/liveStreams/{streamId}": { "schema": { "$ref": "#/entities/LiveStreamSession" }, "description": "LIVE streams." },
+    "/liveStreams/{streamId}/messages/{msgId}": { "schema": { "type": "object" }, "description": "LIVE chat & gifts." },
+    "/groupChats/{groupId}": { "schema": { "$ref": "#/entities/GroupChat" }, "description": "Group chats." },
+    "/groupChats/{groupId}/messages/{msgId}": { "schema": { "type": "object" }, "description": "Group messages." },
+    "/transactions/{txId}": { "schema": { "$ref": "#/entities/PaymentTransaction" }, "description": "Verified payment & gift receipts." },
+    "/verificationSubscriptions/{userId}": { "schema": { "type": "object" }, "description": "Paid Blue Verified subscriptions." },
+    "/memberships/{userId}": { "schema": { "type": "object" }, "description": "Premium membership subscriptions." },
+    "/verificationApplications/{appId}": { "schema": { "$ref": "#/entities/VerificationApplication" }, "description": "Blue badge applications." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/ModerationReport" }, "description": "Safety moderation reports." },
+    "/supportTickets/{ticketId}": { "schema": { "type": "object" }, "description": "Help center support tickets." },
+    "/payoutRequests/{payoutId}": { "schema": { "type": "object" }, "description": "Creator payout requests." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Notifications." },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "DMs." },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "DM messages." }
+  }
+}

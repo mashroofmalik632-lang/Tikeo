@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --tikeo-bg: #000000;
+    --tikeo-surface: #0f0f12;
+    --tikeo-card: #121216;
+    --tikeo-border: rgba(255, 255, 255, 0.1);
+    --tikeo-text: #ffffff;
+    --tikeo-muted: #a1a1aa;
+  }
+
+  html.light {
+    color-scheme: light;
+    --tikeo-bg: #f4f4f6;
+    --tikeo-surface: #ffffff;
+    --tikeo-card: #ffffff;
+    --tikeo-border: rgba(15, 23, 42, 0.12);
+    --tikeo-text: #09090b;
+    --tikeo-muted: #52525b;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--tikeo-bg);
+    color: var(--tikeo-text);
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tikeo-surface {
+  background-color: var(--tikeo-bg);
+  color: var(--tikeo-text);
+}
+
+.tikeo-card {
+  background-color: var(--tikeo-card);
+  border-color: var(--tikeo-border);
+  color: var(--tikeo-text);
+}
+
+/* Hide scrollbars while keeping smooth native touch snap scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area padding for Android gesture bars & notched viewports */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Real-time video color filter presets */
+.video-filter-none {
+  filter: none;
+}
+.video-filter-noir {
+  filter: grayscale(1) contrast(1.25) brightness(0.95);
+}
+.video-filter-warm {
+  filter: sepia(0.28) saturate(1.35) contrast(1.06);
+}
+.video-filter-cool {
+  filter: hue-rotate(15deg) saturate(1.15) contrast(1.08) brightness(1.02);
+}
+.video-filter-vivid {
+  filter: saturate(1.55) contrast(1.12);
+}
+.video-filter-vintage {
+  filter: sepia(0.45) contrast(0.95) brightness(0.96);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes kenBurnsReel {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsReel 14s ease-in-out infinite;
+}
+
+@keyframes heartBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-12deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18) rotate(6deg);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translate(-50%, -58%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(1.25) rotate(0deg);
+  }
+}
+
+.animate-heart-burst {
+  animation: heartBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl,
+  .animate-ken-burns,
+  .animate-heart-burst {
+    animation: none !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.high-contrast {
+  filter: contrast(1.16);
+}
+
