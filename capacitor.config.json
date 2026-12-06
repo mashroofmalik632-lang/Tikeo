@@ -1,0 +1,13 @@
+{
+  "appId": "com.tikeo.app",
+  "appName": "TIKEO",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#000000",
+    "allowMixedContent": false
+  }
+}

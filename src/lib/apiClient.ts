@@ -1,4 +1,26 @@
+import { Capacitor } from '@capacitor/core';
 import { auth } from './firebase';
+
+const DEFAULT_REMOTE_BACKEND =
+  'https://ais-pre-ansyseardl7d6sxzyc3zd5-426186023103.asia-southeast1.run.app';
+
+function getApiBase(): string {
+  const configured = import.meta.env.VITE_API_BASE_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, '');
+  if (Capacitor.isNativePlatform()) {
+    return DEFAULT_REMOTE_BACKEND;
+  }
+  return '';
+}
+
+function getWsUrl(): string {
+  const apiBase = getApiBase();
+  if (apiBase) {
+    return `${apiBase.replace(/^http/i, 'ws')}/ws`;
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${window.location.host}/ws`;
+}
 
 export interface SandboxCatalogItem {
   sku: string;
@@ -39,7 +61,7 @@ export async function fetchPaymentCatalog(): Promise<{
   stripeEnabled?: boolean;
   items: SandboxCatalogItem[];
 }> {
-  const res = await fetch('/api/payments/catalog');
+  const res = await fetch(`${getApiBase()}/api/payments/catalog`);
   if (!res.ok) throw new Error('Failed to load payment catalog.');
   return (await res.json()) as {
     mode: string;
@@ -61,7 +83,7 @@ export async function createSandboxCheckout(
   item: SandboxCatalogItem;
 }> {
   const headers = await getAuthHeaders();
-  const res = await fetch('/api/payments/create-checkout', {
+  const res = await fetch(`${getApiBase()}/api/payments/create-checkout`, {
     method: 'POST',
     headers,
     body: JSON.stringify({ sku, preferSandbox }),
@@ -85,7 +107,7 @@ export async function verifySandboxCheckout(params: {
   stripeSessionId?: string;
 }): Promise<VerifiedPaymentReceipt> {
   const headers = await getAuthHeaders();
-  const res = await fetch('/api/payments/verify', {
+  const res = await fetch(`${getApiBase()}/api/payments/verify`, {
     method: 'POST',
     headers,
     body: JSON.stringify(params),
@@ -106,7 +128,7 @@ export async function verifyReceiptOnServer(receipt: {
   receiptSignature: string;
 }): Promise<{ valid: boolean; checkedAt: string; note: string }> {
   const headers = await getAuthHeaders();
-  const res = await fetch('/api/payments/verify-receipt', {
+  const res = await fetch(`${getApiBase()}/api/payments/verify-receipt`, {
     method: 'POST',
     headers,
     body: JSON.stringify(receipt),
@@ -144,8 +166,7 @@ class TikeoRealtimeSocket {
       return;
     }
 
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const url = `${proto}//${window.location.host}/ws`;
+    const url = getWsUrl();
     try {
       const sock = new WebSocket(url);
       this.ws = sock;
